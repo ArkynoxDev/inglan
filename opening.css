@@ -1,0 +1,214 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+/* ===== RESET & SAFETY ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+/* ===== BASE ===== */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #0f172a;
+  color: #e5e7eb;
+}
+
+/* ===== PROGRESS ===== */
+#progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 4px;
+  width: 0;
+  background: linear-gradient(90deg, #38bdf8, #22c55e);
+  z-index: 1000;
+}
+
+/* ===== SECTION ===== */
+.section {
+  min-height: 100svh; /* lebih aman dari 100vh */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 16px;
+  overflow: hidden;
+}
+
+.section.alt {
+  background: #020617;
+}
+
+/* ===== CONTENT WRAPPER (INI KUNCINYA) ===== */
+.card,
+.hero {
+  width: 100%;
+  max-width: 420px;   /* ukuran HP */
+  margin: 0 auto;
+}
+
+/* ===== HERO ===== */
+.hero {
+  flex-direction: column;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 2.4rem;
+}
+
+.hero p {
+  opacity: 0.85;
+}
+
+.scroll-hint {
+  margin-top: 40px;
+  opacity: 0.6;
+}
+
+/* ===== CARD ===== */
+.card {
+  background: rgba(255,255,255,0.05);
+  padding: 32px;
+  border-radius: 18px;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.45);
+}
+
+.card h2 {
+  margin-bottom: 18px;
+  color: #38bdf8;
+}
+
+.card p {
+  line-height: 1.9;
+  font-size: 1.05rem;
+}
+
+/* ===== ANIMATION BASE ===== */
+.reveal {
+  opacity: 0;
+  transition: all 1s ease;
+}
+
+.reveal.show {
+  opacity: 1;
+}
+
+/* ===== DESKTOP ANIMATION ===== */
+.orbit-left {
+  transform: rotate(-25deg) translateX(-120px);
+}
+
+.orbit-right {
+  transform: rotate(25deg) translateX(120px);
+}
+
+.rotate {
+  transform: rotate(-15deg) translateY(40px);
+}
+
+.reveal.show.orbit-left,
+.reveal.show.orbit-right,
+.reveal.show.rotate {
+  transform: rotate(0deg) translateX(0) translateY(0);
+}
+
+.delay {
+  transition-delay: 0.3s;
+}
+
+/* ===== LANG TOGGLE ===== */
+.lang-toggle {
+  position: fixed;
+  top: 15px;
+  right: 20px;
+  z-index: 1001;
+}
+
+.lang-toggle button {
+  background: transparent;
+  border: 1px solid #38bdf8;
+  color: #38bdf8;
+  padding: 6px 12px;
+  margin-left: 5px;
+  cursor: pointer;
+}
+
+.lang-toggle .active {
+  background: #38bdf8;
+  color: #020617;
+}
+
+/* ===== SIMULATION ===== */
+.simulation {
+  text-align: center;
+}
+
+.choices {
+  margin-top: 30px;
+}
+
+.choice {
+  margin: 10px;
+  padding: 12px 20px;
+  background: #020617;
+  color: #38bdf8;
+  border: 1px solid #38bdf8;
+  cursor: pointer;
+}
+
+.choice:hover {
+  background: #38bdf8;
+  color: #020617;
+}
+
+#simulation-result {
+  margin-top: 25px;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+/* ===== MOBILE SAFE ANIMATION ===== */
+@media (max-width: 480px) {
+  .orbit-left,
+  .orbit-right,
+  .rotate {
+    transform: translateY(40px);
+  }
+
+  .reveal.show.orbit-left,
+  .reveal.show.orbit-right,
+  .reveal.show.rotate {
+    transform: translateY(0);
+  }
+}
+
+/* ===== DESKTOP WARNING ===== */
+.desktop-warning {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  body {
+    background: #020617;
+  }
+
+  .desktop-warning {
+    display: flex;
+    position: fixed;
+    inset: 0;
+    background: #020617;
+    color: #e5e7eb;
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px;
+    font-size: 1.1rem;
+  }
+}
